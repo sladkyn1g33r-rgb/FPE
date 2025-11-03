@@ -1,0 +1,294 @@
+local Library = loadstring(game:HttpGet('https://raw.githubusercontent.com/astraln/SentinelUILIB/main/UI.lua', true))()
+local window = Library:Window('FPE Admin Panel V5 (Fixed)')
+
+local tab = window:Tab('Nametags')
+local tab2 = window:Tab('Lag All')
+local tab3 = window:Tab('More scripts')
+
+tab:Label("Rainbows")
+tab:Button("Rainbow Tag", function()
+    local TweenService = game:GetService("TweenService")
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Players = game:GetService("Players")
+
+    local player = Players.LocalPlayer
+    local head = player.Character:WaitForChild("Head")
+    local roleName = head:WaitForChild("Nametag"):WaitForChild("Roleplay_Name")
+
+    local function getRainbowColor(t)
+        return Color3.fromHSV(t % 1, 1, 1)
+    end
+
+    local function cycleRainbowColors()
+        while true do
+            for i = 0, 1, 0.05 do
+                local rainbowColor = getRainbowColor(i)
+                local tweenInfo = TweenInfo.new(0.2, Enum.EasingStyle.Linear, Enum.EasingDirection.InOut)
+
+                local tween = TweenService:Create(roleName, tweenInfo, {TextColor3 = rainbowColor})
+                tween:Play()
+
+                wait(0.2)
+            end
+        end
+    end
+
+    cycleRainbowColors()
+end)
+-- raindbow 
+local rgb = loadstring(game:HttpGet('https://raw.githubusercontent.com/RGBHEXCOLOR/FPE/refs/heads/main/GUI', true))()
+
+-- Rainbow Potion
+tab:Button("Rainbow Potion", function()
+    local ReplicatedStorage = game:GetService("ReplicatedStorage")
+    local Players = game:GetService("Players")
+
+    local function getRainbowColor(t)
+        return Color3.fromHSV(t % 1, 1, 1)
+    end
+
+    while true do
+        local hue = tick() * 0.1
+        local rainbowColor = getRainbowColor(hue)
+
+        local args = {
+            [1] = "asfczxxfrqwr",
+            [2] = afszxczcxdas,
+            [3] = afszcxczqwr,
+            [4] = asdzcx
+        }
+
+        wait(0.1)
+    end
+end)
+
+-- Throwing Items
+tab:Label("Seperator-Flow")
+local function throwItem(itemName)
+    while true do
+        local args = {
+            [1] = "zcxdasscx fsdaz",
+            [2] = gaasczasd,
+            [3] = 668,
+            [4] = 123,
+            [5] = 1235
+        }
+        wait(0)
+    end
+end
+
+tab:Button("Water", function() throwItem("Water_Bottle") end)
+tab:Button("Cola", function() throwItem("Soda_Can") end)
+tab:Button("Ball", function() throwItem("Paper_Ball") end)
+tab:Button("Plane", function() throwItem("Paper_Plane") end)
+
+-- Sound Effects
+tab:Label("Seperator-Sounds")
+local function playSound(itemName, soundName)
+    while true do
+        local args = {
+            [1] = asfaszxc,
+            [2] = zxcvx,
+            [3] = asfczxczasd
+        }
+        wait(0)
+    end
+end
+
+tab:Button("Ruler", function() playSound("Ruler", "Ruler") end)
+tab:Button("Knife", function() playSound("Knife", "Knife_Swing") end)
+tab:Button("Soap", function() playSound("Soap", "Eat") end)
+tab:Button("Oreo", function() playSound("Oreo", "Eat") end)
+tab:Button("Phone", function() playSound("Mobile", "Mobile_Notification") end)
+
+tab3:Label("Ragdolls")
+
+-- Ragdoll GUI
+tab3:Button("Ragdoll Player GUI", function()
+    local lib = loadstring(game:HttpGet("https://raw.githubusercontent.com/balls/-niggers/main/bacon"))()
+    local version, changelog = lib:GetInfo()
+    local window = lib:CreateWindow("BaconLib v" .. version)
+
+    local textBox = lib:CreateTextBox(window, Enum.Font.Legacy, "Text", "Enter Player Name")
+    local button = lib:CreateButton(window, "Ragdoll Player", function()
+        local targetPlayerName = textBox.Text
+        local targetPlayer = game:GetService("Players"):FindFirstChild(targetPlayerName)
+
+        if targetPlayer then
+            local args = {
+                [1] = "aszcxcxz",
+                [2] = asfzxczxcads,
+                [3] = afswqrqwasdcz
+            }
+        else
+            warn("Player not found!")
+        end
+    end)
+end)
+
+-- Toggle for Giving All Players Cookies
+local giveCookiesEnabled = false
+tab2:Toggle('Give all Cookies?', false, function(state)
+    giveCookiesEnabled = state
+
+    if giveCookiesEnabled then
+        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+        local Players = game:GetService("Players")
+
+        spawn(function()
+            while giveCookiesEnabled do
+                for _, player in pairs(Players:GetPlayers()) do
+                    if player and player:FindFirstChild("Backpack") then
+                        local args = {
+                            [1] = "zxvfasfasfzxc",
+                            [2] = "qwrsascczx",
+                            [3] = asdsczxc,
+                            [4] = afsczxczxasd
+                        }
+                    end
+                end
+                wait(0) -- Small delay to prevent excessive calls
+            end
+        end)
+    end
+end)
+
+tab3:Button("Ragdoll All Players", function()
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+local localPlayer = Players.LocalPlayer
+
+for _, player in pairs(Players:GetPlayers()) do
+    if player ~= localPlayer and player.Character then
+        if not localPlayer:IsFriendsWith(player.UserId) then
+            local args = {
+                [1] = "asfafsczxcasasw",
+                [2] = qwqweascas,
+                [3] = cxzasfaszxc
+            }
+        end
+    end
+end
+end)
+
+tab3:Label("Rainbow - All")
+
+tab3:Button("Rainbow Tag - All", function()
+
+local TweenService = game:GetService("TweenService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
+
+-- Define the rainbow colors as a sequence of HSV values (smooth transition)
+local rainbowColors = {
+    Color3.fromHSV(0, 1, 1),    -- Red
+    Color3.fromHSV(1/6, 1, 1),  -- Orange
+    Color3.fromHSV(2/6, 1, 1),  -- Yellow
+    Color3.fromHSV(3/6, 1, 1),  -- Green
+    Color3.fromHSV(4/6, 1, 1),  -- Blue
+    Color3.fromHSV(5/6, 1, 1),  -- Indigo
+    Color3.fromHSV(1, 1, 1)     -- Violet
+}
+
+-- Function to create and play a smooth transition tween for color change
+local function smoothTransitionColor(roleName, fromColor, toColor, duration)
+    if not roleName then return end -- Ensure the nametag exists
+
+    local tweenInfo = TweenInfo.new(
+        duration,                     -- Duration of the tween
+        Enum.EasingStyle.Linear,      -- Easing style for smooth transition
+        Enum.EasingDirection.InOut,   -- Easing direction for smooth transition
+        0,                            -- No repeat count
+        false                         -- Don't reverse the tween
+    )
+
+    -- Goal for the tween (the final color to reach)
+    local goal = {TextColor3 = toColor}
+
+    -- Create the tween for the role name (targeting TextColor3 of the Nametag)
+    local tween = TweenService:Create(roleName, tweenInfo, goal)
+
+    -- Play the tween
+    tween:Play()
+
+    local args = {
+        [1] = "adszcxzcxasd",
+        [2] = "qwrqrwacxvzx",
+        [3] = asasascczx,
+        [4] = agawgqw,
+        [5] = "czzcxfaw"
+    }
+end
+
+-- Function to apply the rainbow effect to a single player
+local function applyRainbowEffectToPlayer(player)
+    local character = player.Character or player.CharacterAdded:Wait()
+    local head = character:FindFirstChild("Head")
+    if not head then return end
+
+    local roleName = head:FindFirstChild("Nametag") and head.Nametag:FindFirstChild("Roleplay_Name")
+    if not roleName then return end
+
+    -- Continuously cycle through rainbow colors
+    while true do
+        for i = 1, #rainbowColors - 1 do
+            local currentColor = rainbowColors[i]
+            local nextColor = rainbowColors[i + 1]
+
+            -- Smoothly transition between the two colors
+            smoothTransitionColor(roleName, currentColor, nextColor, 2)
+
+            -- Wait until the transition is finished before continuing
+            wait(2)
+        end
+    end
+end
+
+-- Apply the rainbow effect to all players currently in the game
+for _, player in pairs(Players:GetPlayers()) do
+    task.spawn(function()
+        applyRainbowEffectToPlayer(player)
+    end)
+end
+
+-- Apply the rainbow effect to new players who join
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function()
+        task.spawn(function()
+            applyRainbowEffectToPlayer(player)
+        end)
+    end)
+end)
+end)
+
+tab3:Button("Give all Potion & Rnbw Potion - All", function()
+
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local players = game:GetService("Players")
+
+for _, player in pairs(players:GetPlayers()) do
+    if player and player:FindFirstChild("Backpack") then
+        local args = {
+            [1] = "asdzcx",
+            [2] = "asdczcxzcxasd",
+            [3] = zxc,
+            [4] = asd
+        }
+    end
+end
+end)
+-- Additional UI Elements
+tab:Label("Label")
+tab:Keybind("Keybind", Enum.KeyCode.E, function() end)
+
+local dropdown = tab:Dropdown("Dropdown", {"1", "2", "3", "4", "5", "6", "7", "8"}, function(item)
+    print(item)
+end)
+
+tab:Button('Refresh', function()
+    dropdown:RefreshDropdown({'69'})
+end)
+
+tab:Slider("Slider", 16, 1000, 16, function() end)
